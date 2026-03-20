@@ -20,25 +20,39 @@ void setup() {
 
     // TODO 3:
     // Initialize Serial communication (9600 baud rate)
+    Serial.begin(9600);
 
     // TODO 4:
     // Configure touch pin as INPUT
+    pinMode(TOUCH_PIN, INPUT);
+
 
     // TODO 5:
     // Print system initialization message
+    Serial.println("Touch Detection System Initialized");
 }
 
 void loop() {
-
-    // TODO 6:
+  // TODO 6:
     // Read digital value from touch sensor
+    touchState = digitalRead(TOUCH_PIN);
+
 
     // TODO 7:
     // If touch detected (HIGH)
     //     Print "Touch Detected"
     // Else
     //     Print "No Touch"
+    if (touchState == HIGH) {
+        Serial.println("Touch Detected");
+    }
+    else {
+        Serial.println("No Touch");
+    }
 
     // TODO 8:
     // Add small delay (200–500ms)
+    delay(300);
+
+    
 }
